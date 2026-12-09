@@ -13,17 +13,18 @@ export const articles = [
   { slug: "compromiso-con-el-futuro", category: "Ciencia e innovación", title: "Ciencia e innovación avícola", excerpt: "Investigación, genética y conocimiento al servicio de la producción.", image: "/images/innovacion-v3.webp", imageAlt: "Examen de huevos en un laboratorio agrícola; imagen ilustrativa", body: "El Instituto de Investigaciones Avícolas forma parte de las capacidades científicas de la cadena de GEALAV. La investigación, la genética y el conocimiento técnico acompañan la producción avícola y la alimentación animal. La ciencia, la tecnología y la participación de los trabajadores forman parte de la misión institucional del grupo." },
 ] as const;
 
+// Estructura del grupo: 26 entidades, en el orden del listado institucional de GEALAV.
 export const companies = [
-  { name: "Empresa Productora de Piensos Occidente", area: "Alimentación animal" },
-  { name: "Empresa Productora de Piensos Centro", area: "Alimentación animal" },
-  { name: "Empresa Productora de Piensos Oriente", area: "Alimentación animal" },
+  { name: "Empresa Instituto de Investigaciones Avícolas", area: "Servicios e investigación" },
+  { name: "Empresa Genética Avícola y Pie de Cría", area: "Avicultura" },
+  { name: "Sociedad Mercantil", area: "Servicios e investigación" },
+  { name: "Empresa Mixta Bioamazonas Piensos, S.A.", area: "Alimentación animal" },
+  { name: "La Quiquirita", area: "Avicultura" },
+  { name: "Empresa de Equipos Avícolas", area: "Servicios e investigación" },
+  { name: "Empresa Circuladora de Materias Primas", area: "Alimentación animal" },
   { name: "Empresa de Silos", area: "Alimentación animal" },
-  { name: "Empresa Circuladora de Materias Primas y Premezclas", area: "Alimentación animal" },
-  ...["Pinar del Río", "Artemisa", "Mayabeque", "Matanzas", "Cienfuegos", "Santa Clara", "Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Tunas", "Holguín", "Granma", "Santiago de Cuba", "Guantánamo"].map(place => ({ name: `Empresa Avícola ${place}`, area: "Avicultura" })),
-  { name: "Empresa Equipos Avícolas Celso Stakeman", area: "Servicios e investigación" },
-  { name: "Empresa Productora y Comercializadora Avícola", area: "Avicultura" },
-  { name: "Empresa Avícola de Genética y Pie de Cría", area: "Avicultura" },
-  { name: "Instituto de Investigaciones Avícolas", area: "Servicios e investigación" },
+  ...["Occidente", "Centro", "Oriente"].map(region => ({ name: `Empresa de Piensos ${region}`, area: "Alimentación animal" })),
+  ...["Pinar del Río", "Artemisa", "La Habana", "Mayabeque", "Matanzas", "Villa Clara", "Cienfuegos", "Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Santiago de Cuba", "Guantánamo"].map(place => ({ name: `Empresa Avícola ${place}`, area: "Avicultura" })),
 ];
 
 export const institutionalPages: Record<string, { title: string; eyebrow: string; intro: string; sections: { title: string; body: string }[] }> = {
@@ -36,7 +37,7 @@ export const institutionalPages: Record<string, { title: string; eyebrow: string
   estructura: { title: "Empresas del grupo", eyebrow: "Grupo empresarial", intro: "Una cadena que integra producción avícola, nutrición animal y comercialización.", sections: [
     { title: "Producción avícola", body: "La producción de huevos y carne de aves constituye una de las actividades principales del grupo." },
     { title: "Alimentos balanceados", body: "La producción y comercialización de alimentos para animales apoyan el desarrollo de la actividad agropecuaria." },
-    { title: "Investigación y servicios", body: "La investigación avícola, la genética y los servicios de apoyo complementan la cadena productiva. El directorio permite explorar 23 entidades identificadas en el manual de identidad de 2023. La información institucional disponible cita 26 entidades. El listado de referencia no representa un registro vigente completo." },
+    { title: "Investigación y servicios", body: "La investigación avícola, la genética y los servicios de apoyo complementan la cadena productiva. El grupo reúne 26 entidades: 15 empresas avícolas provinciales, 3 empresas de piensos y 8 entidades de investigación, genética, servicios y logística." },
   ] },
   privacidad: { title: "Privacidad", eyebrow: "Privacidad del prototipo", intro: "Esta versión es una propuesta de sitio web para presentar a GEALAV.", sections: [
     { title: "Formulario de contacto", body: "Al enviar una consulta, tu nombre, tu correo, el tema y el mensaje se remiten por correo electrónico al buzón de atención de GEALAV para poder responderte. El sitio web no guarda esos datos en una base de datos propia." },
