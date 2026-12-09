@@ -22,7 +22,7 @@ export default function HomeExperience() {
     <section id="nosotros" className="manifesto"><div className="container">
       <Reveal><em className="script">quiénes somos</em></Reveal>
       <ScrollWords text="Producimos y comercializamos huevos, carne de aves y alimentos para animales en Cuba." />
-      <Reveal className="manifesto-foot"><p>Nuestra misión es contribuir a satisfacer la demanda de alimentos, con calidad, sostenibilidad y el apoyo de la ciencia, la tecnología y el compromiso de nuestros trabajadores.</p><Link className="button button-yellow" href="/nosotros">Más sobre GEALAV <Arrow /></Link></Reveal>
+      <Reveal className="manifesto-foot"><p>Integramos genética, producción, logística y comercialización para contribuir a la alimentación de la población. La ciencia, la tecnología y el compromiso de nuestros trabajadores acompañan nuestra actividad.</p><Link className="button button-yellow" href="/nosotros">Más sobre GEALAV <Arrow /></Link></Reveal>
     </div></section>
 
     <section id="productos" className="stack"><div className="container">
@@ -54,13 +54,15 @@ export default function HomeExperience() {
         <Reveal className="tile tile-network" delay={.06}><span className="tile-arrow"><Arrow /></span><span className="tile-number"><Counter value={companies.length} /></span><p>Entidades en el directorio de referencia.</p><Link className="tile-link" href="/estructura" aria-label="Ver directorio de empresas" /></Reveal>
         <Reveal className="tile tile-areas" delay={.12}><ul>{activities.map(activity => <li key={activity.title}>{activity.icon}<span><strong>{activity.title}</strong><small>{activity.detail}</small></span></li>)}</ul></Reveal>
       </div>
-      <p className="fine-print">Datos del Manual de Identidad Visual de 2023; la estructura vigente se validará con GEALAV.</p>
+      <p className="fine-print">El directorio identifica 23 entidades del manual de 2023. La información institucional disponible cita 26; el listado de referencia está pendiente de actualización.</p>
     </div></section>
+
+    <section className="container opportunity-section"><div className="opportunity-panel"><em className="script">crecer juntos</em><h2>Cinco proyectos.<br />Una cadena integrada.</h2><p>Pollo, huevos, piensos, codorniz encurtida y pato. Conoce las capacidades previstas, las propuestas de asociación y los contactos del grupo GEALAV.</p><div className="project-nav"><Link className="button button-yellow" href="/inversiones">Explorar inversiones <Arrow /></Link></div></div></section>
 
     <section id="actualidad" className="journal"><div className="container">
       <Reveal className="block-head"><div><em className="script">información del sector</em><h2>Nuestra<br />actividad</h2></div><div><p>Producción, nutrición e innovación.</p></div></Reveal>
       <ActivityList />
-      <p className="fine-print">Contenidos de muestra para la presentación. Las publicaciones oficiales se incorporarán con GEALAV.</p>
+      <p className="fine-print">Información sobre la actividad de GEALAV y sus empresas. Las capacidades de los proyectos de inversión son estimadas.</p>
     </div></section>
 
     <section className="faq-section section"><div className="container faq-layout"><Reveal><em className="script">te ayudamos</em><h2>Preguntas frecuentes</h2><p>Productos, empresas y consultas comerciales.</p><Link className="text-link" href="/contacto">Ir a contacto <Arrow /></Link></Reveal><Reveal delay={.1}><FAQAccordion /></Reveal></div></section>

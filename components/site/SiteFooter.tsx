@@ -6,7 +6,7 @@ import { BackToTop } from "./FooterBits";
 const columns = [
   { title: "Productos", links: [["Huevos de consumo", "/productos?categoria=huevos"], ["Carne de aves", "/productos?categoria=aves"], ["Alimentos balanceados", "/productos?categoria=alimentos"]] },
   { title: "GEALAV", links: [["Quiénes somos", "/nosotros"], ["Empresas del grupo", "/estructura"], ["Nuestra actividad", "/#actualidad"]] },
-  { title: "Información", links: [["Contacto y consultas", "/contacto"], ["Privacidad", "/privacidad"]] },
+  { title: "Información", links: [["Proyectos de inversión", "/inversiones"], ["Contacto y consultas", "/contacto"], ["Privacidad", "/privacidad"]] },
 ];
 
 export default function SiteFooter() {

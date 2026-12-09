@@ -18,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const content = (Object.hasOwn(institutionalPages, slug) ? institutionalPages[slug] : undefined) ?? articles.find(article => article.slug === slug);
-  return { title: content?.title ?? "Página no encontrada" };
+  return { title: content?.title ?? "Página no encontrada", description: content ? ("intro" in content ? content.intro : content.excerpt) : undefined };
 }
 
 export default async function Page({ params }: PageProps) {
@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps) {
     {hasCover && <div className="container"><div className="page-cover"><Parallax><Image src={article?.image ?? "/images/avicultura-v3.webp"} alt={article?.imageAlt ?? "Entorno de producción avícola; imagen ilustrativa"} fill priority sizes="(max-width: 760px) 100vw, 90vw" /></Parallax><span className="photo-caption">Fotografía ilustrativa creada para el prototipo.</span></div></div>}
     <div className="container page-body">
       {institution && <div className="chapters">{institution.sections.map((section, index) => <Reveal className="chapter" key={section.title}><span className="chapter-index">0{index + 1}</span><h2>{section.title}</h2><p>{section.body}</p></Reveal>)}</div>}
-      {article && <div className="article-layout"><aside className="article-meta"><span className="chip">{article.category}</span><p className="fine-print">Contenido editorial de muestra para la presentación del prototipo. No representa una noticia oficial ni un anuncio de la entidad.</p></aside><Reveal className="article-text"><p className="article-lead">{lead}</p><p>{rest.join(" ")}</p></Reveal></div>}
+      {article && <div className="article-layout"><aside className="article-meta"><span className="chip">{article.category}</span><p className="fine-print">Información sobre la actividad del grupo empresarial. Las capacidades de los proyectos de inversión son estimaciones sujetas a negociación.</p></aside><Reveal className="article-text"><p className="article-lead">{lead}</p><p>{rest.join(" ")}</p></Reveal></div>}
       {slug === "estructura" && <CompanyDirectory />}
       {article && <section className="more-reading"><Reveal className="block-head"><div><em className="script">sigue leyendo</em><h2>Más<br />actividad</h2></div></Reveal><div className="journal-list">{otherArticles.map((item, index) => <Reveal key={item.slug} delay={index * .08}><Link href={`/${item.slug}`} className="journal-row"><span className="journal-index">0{index + 1}</span><span className="journal-thumb"><Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 950px) 100vw, 1px" /></span><span className="journal-copy"><small>{item.category}</small><strong>{item.title}</strong><span>{item.excerpt}</span></span><span className="journal-arrow"><Arrow diagonal /></span></Link></Reveal>)}</div></section>}
       <CtaPanel script="hablemos" title="¿Buscas información sobre un producto?" text="Prepara una consulta sobre nuestros productos, el grupo empresarial o una posible colaboración." href="/contacto" label="Contacto y consultas" />

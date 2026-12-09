@@ -2,10 +2,49 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useReducedMotion, useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
-import { Arrow } from "./Icons";
+import { Arrow, SoundIcon } from "./Icons";
+
+const ambientVolume = .35;
+
+// Sonido ambiente opcional: siempre empieza apagado y solo suena si la persona lo activa.
+// Se funde al entrar y salir, y se detiene mientras la portada no está a la vista o la pestaña queda oculta.
+function fadeTo(el: HTMLAudioElement, to: number, frame: { id: number }, onBlocked: () => void) {
+  cancelAnimationFrame(frame.id);
+  if (to > 0 && el.paused) { el.volume = 0; el.play().catch(onBlocked); }
+  const from = el.volume, start = performance.now();
+  const step = (now: number) => {
+    // La marca de tiempo del primer fotograma puede ser anterior a `start`: se acota a [0, 1].
+    const k = Math.min(Math.max((now - start) / 600, 0), 1);
+    el.volume = Math.min(Math.max(from + (to - from) * k, 0), 1);
+    if (k < 1) frame.id = requestAnimationFrame(step); else if (to === 0) el.pause();
+  };
+  frame.id = requestAnimationFrame(step);
+}
+
+function useAmbientSound(section: RefObject<HTMLElement | null>) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const node = section.current, el = audio.current; if (!node || !el) return;
+    const frame = { id: 0 };
+    let visible = true;
+    const sync = () => fadeTo(el, on && visible && !document.hidden ? ambientVolume : 0, frame, () => setOn(false));
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .15 });
+    observer.observe(node);
+    document.addEventListener("visibilitychange", sync);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); cancelAnimationFrame(frame.id); };
+  }, [on, section]);
+  // La reproducción arranca dentro del clic para que Safari la acepte; el efecto se encarga del fundido.
+  const toggle = () => {
+    const el = audio.current;
+    if (!on && el?.paused) { el.volume = 0; el.play().catch(() => setOn(false)); }
+    setOn(!on);
+  };
+  return [audio, on, toggle] as const;
+}
 
 // Del clip de fondo solo se repiten los primeros segundos.
 const loopSeconds = 5;
@@ -18,6 +57,8 @@ const steps = [
 export default function HeroExperience() {
   const film = useRef<HTMLElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
+  const stage = useRef<HTMLElement>(null);
+  const [ambient, soundOn, toggleSound] = useAmbientSound(stage);
   const reducedMotion = useReducedMotion();
   useEffect(() => { if (reducedMotion) clip.current?.pause(); }, [reducedMotion]);
   // La fotografía entra como tarjeta y crece hasta ocupar la pantalla mientras la sección permanece fijada.
@@ -31,10 +72,11 @@ export default function HeroExperience() {
   const rise = reducedMotion ? { opacity: 1 } : { y: ["110%", "0%"] };
   const line = (index: number) => ({ initial: false as const, whileInView: rise, viewport: { once: true }, transition: { duration: 1.1, delay: reducedMotion ? 0 : .1 + index * .12, ease: [.22, 1, .36, 1] as const } });
   return <>
-    <section id="inicio" className="stage">
-      <div className="stage-motion" aria-hidden="true"><video ref={clip} src="/video/gallina-pasto.mp4" autoPlay muted loop playsInline preload="auto" onTimeUpdate={event => { if (event.currentTarget.currentTime >= loopSeconds) event.currentTarget.currentTime = 0; }} /></div>
+    <section ref={stage} id="inicio" className="stage">
+      <div className="stage-motion" aria-hidden="true"><video ref={clip} src="/video/pollitos-cesped.mp4" autoPlay muted loop playsInline preload="auto" onTimeUpdate={event => { if (event.currentTarget.currentTime >= loopSeconds) event.currentTarget.currentTime = 0; }} /></div>
+      <audio ref={ambient} src="/audio/pollitos-ambiente.mp3" loop preload="none" />
       <div className="stage-inner">
-        <m.p className="stage-kicker" initial={false} whileInView={reveal} viewport={{ once: true }} transition={{ duration: .7 }}><span className="chip">Grupo Empresarial de Alimentos y Aves</span><em className="script">hecho en Cuba</em></m.p>
+        <m.div className="stage-kicker" initial={false} whileInView={reveal} viewport={{ once: true }} transition={{ duration: .7 }}><span className="chip">Grupo Empresarial de Alimentos y Aves</span><em className="script">hecho en Cuba</em><button type="button" className="stage-sound" aria-pressed={soundOn} onClick={toggleSound} title="Sonido ambiente: «Chicks and Cock Sound», Ready Street (Wikimedia Commons), CC BY-SA 4.0"><SoundIcon on={soundOn} /><span>{soundOn ?"Sonido activado" : "Activar sonido"}</span></button></m.div>
         <h1 className="stage-title">
           <span className="stage-line"><m.span {...line(0)}>Alimentos </m.span></span>
           <span className="stage-line"><m.span {...line(1)}>y aves </m.span></span>

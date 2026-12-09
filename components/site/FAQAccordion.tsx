@@ -5,8 +5,9 @@ import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 const questions = [
  { title: "¿Qué productos forman parte de la oferta de GEALAV?", answer: <>Las principales líneas son huevos de consumo, carne de aves y alimentos balanceados para animales. En el <Link href="/productos">catálogo</Link> puedes explorar cada línea y preparar una consulta.</> },
- { title: "¿Cómo consultar disponibilidad y condiciones comerciales?", answer: <>Desde la ficha del producto, selecciona «Consultar este producto». El formulario abre con el tema seleccionado. La disponibilidad y las condiciones se confirmarán con la entidad. El envío de consultas está en modo demostración.</> },
- { title: "¿Dónde puedo encontrar las empresas del grupo?", answer: <>El <Link href="/estructura">directorio empresarial</Link> permite buscar por nombre o provincia y filtrar por área de actividad. El listado se basa en el manual de 2023 y está pendiente de validar su vigencia.</> },
+ { title: "¿Cómo consultar disponibilidad y condiciones comerciales?", answer: <>Desde la ficha del producto, selecciona «Consultar este producto». El formulario abre con el tema seleccionado. La disponibilidad y las condiciones se confirmarán con la entidad.</> },
+ { title: "¿Dónde puedo encontrar las empresas del grupo?", answer: <>El <Link href="/estructura">directorio empresarial</Link> permite buscar por nombre o provincia y filtrar por área de actividad. El listado identifica 23 entidades del manual de 2023; la información institucional disponible cita 26 y el listado está pendiente de actualización.</> },
+ { title: "¿Cómo conocer los proyectos de inversión?", answer: <>La <Link href="/inversiones">cartera de inversión</Link> presenta cinco proyectos con capacidades y cifras estimadas, sujetas a negociación. Incluye contactos por línea para solicitar más información al grupo.</> },
 ];
 export default function FAQAccordion() {
  const [open, setOpen] = useState<number | null>(null); const prefix = useId(); const reducedMotion = useReducedMotion();

@@ -38,3 +38,6 @@ next-env.d.ts
 *storybook.log
 # Local review artifacts
 /tmp/
+
+# Documentos comerciales internos (precios y costos)
+/comercial/

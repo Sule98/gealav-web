@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import * as m from "motion/react-m";
 import { Arrow, CloseIcon, SearchIcon } from "./Icons";
-import { articles, products } from "@/lib/site-content";
-const links = [{label:"Inicio",href:"/"},{label:"Nosotros",href:"/nosotros"},{label:"Productos",href:"/productos"},{label:"Empresas",href:"/estructura"},{label:"Actualidad",href:"/#actualidad"}];
-const searchItems = [...products.map(p=>({title:p.name,detail:p.description,href:`/productos?categoria=${p.id}`})),...articles.map(a=>({title:a.title,detail:a.excerpt,href:`/${a.slug}`})),{title:"Quiénes somos",detail:"GEALAV: historia, misión y visión",href:"/nosotros"},{title:"Empresas del grupo",detail:"Directorio por provincia y actividad",href:"/estructura"},{title:"Contacto",detail:"Información y consultas comerciales",href:"/contacto"}];
+import { articles, products, institutionalPages } from "@/lib/site-content";
+const links = [{label:"Inicio",href:"/"},{label:"Nosotros",href:"/nosotros"},{label:"Productos",href:"/productos"},{label:"Empresas",href:"/estructura"},{label:"Inversión",href:"/inversiones"}];
+const searchItems = [...products.map(p=>({title:p.name,detail:p.description,href:`/productos?categoria=${p.id}`})),...articles.map(a=>({title:a.title,detail:a.excerpt,href:`/${a.slug}`})),...Object.entries(institutionalPages).map(([slug,page])=>({title:page.title,detail:page.intro,href:`/${slug}`})),{title:"Proyectos de inversión",detail:"Pollo, huevos, piensos, codorniz y pato: proyectos del grupo GEALAV",href:"/inversiones"},{title:"Contacto",detail:"Información, consultas comerciales y contactos de inversión",href:"/contacto"}];
 const normalize=(v:string)=>v.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 export default function SiteHeader(){
  const [menuOpen,setMenuOpen]=useState(false); const [query,setQuery]=useState(""); const [scrolled,setScrolled]=useState(false); const [hidden,setHidden]=useState(false); const [hovered,setHovered]=useState<string|null>(null);

@@ -56,6 +56,11 @@ Los originales PNG se conservan con el mismo nombre y sufijo `-source.png`. Las 
 
 ## Vídeo de fondo de la portada
 
-- `public/video/gallina-pasto.mp4`: «Chickens on Grass», Pexels n.º 11326418 (https://www.pexels.com/video/chickens-on-grass-11326418/), versión 960×540, 2,8 MB. Licencia de Pexels: uso gratuito, también comercial, sin atribución obligatoria.
-- El clip dura 12 segundos; la portada repite solo los cinco primeros, sin sonido, atenuado al 30 % sobre fondo claro. Con la preferencia de movimiento reducido queda en pausa.
+- `public/video/pollitos-cesped.mp4`: «Adorable Yellow Chicks Exploring Green Grass», Pexels n.º 29641276 (https://www.pexels.com/video/adorable-yellow-chicks-exploring-green-grass-29641276/), versión 960×540 a 25 fps. Licencia de Pexels: uso gratuito, también comercial, sin atribución obligatoria. Sustituye al clip anterior de gallinas de color, que no correspondía con las aves blancas de la marca.
+- El clip dura 10 segundos; la portada repite solo los cinco primeros, sin sonido, atenuado al 30 % sobre fondo claro. Con la preferencia de movimiento reducido queda en pausa.
 - Es material de archivo: no muestra instalaciones ni aves de GEALAV.
+
+## Sonido ambiente de la portada
+
+- `public/audio/pollitos-ambiente.mp3`: «Chicks and Cock Sound», de Ready Street, en Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Chicks_and_Cock_Sound.ogg), 62 segundos, versión MP3 transcodificada por Commons. Licencia CC BY-SA 4.0: exige atribución; el crédito aparece en el texto emergente del botón de sonido.
+- Nunca suena solo: el botón «Activar sonido» de la portada lo enciende y lo apaga. Entra y sale con un fundido al 35 % de volumen y se detiene cuando la portada sale de la vista o la pestaña queda oculta.

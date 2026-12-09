@@ -5,6 +5,6 @@ export async function GET() {
     status: "ok",
     mode: "prototype",
     content: "local",
-    contactDeliveryEnabled: false,
+    contactDeliveryEnabled: Boolean(process.env.SMTP_HOST && process.env.CONTACT_TO),
   });
 }
