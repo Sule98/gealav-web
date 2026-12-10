@@ -61,6 +61,18 @@ export default function HeroExperience() {
   const [ambient, soundOn, toggleSound] = useAmbientSound(stage);
   const reducedMotion = useReducedMotion();
   useEffect(() => { if (reducedMotion) clip.current?.pause(); }, [reducedMotion]);
+  // El vídeo pesa 4,4 MB: en conexiones lentas retrasaba las imágenes. Se muestra al instante su primer
+  // fotograma (poster) y el vídeo se pide cuando la página ya cargó; con ahorro de datos, 2G o movimiento
+  // reducido se queda la imagen fija.
+  const [videoSrc, setVideoSrc] = useState<string>();
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (reducedMotion || connection?.saveData || /2g/.test(connection?.effectiveType ?? "")) return;
+    const start = () => setVideoSrc("/video/pollitos-cesped.mp4");
+    if (document.readyState === "complete") { start(); return; }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [reducedMotion]);
   // La fotografía entra como tarjeta y crece hasta ocupar la pantalla mientras la sección permanece fijada.
   const { scrollYProgress } = useScroll({ target: film, offset: ["start end", "end end"] });
   const frameScale = useTransform(scrollYProgress, [0, .75], [.7, 1]);
@@ -73,7 +85,7 @@ export default function HeroExperience() {
   const line = (index: number) => ({ initial: false as const, whileInView: rise, viewport: { once: true }, transition: { duration: 1.1, delay: reducedMotion ? 0 : .1 + index * .12, ease: [.22, 1, .36, 1] as const } });
   return <>
     <section ref={stage} id="inicio" className="stage">
-      <div className="stage-motion" aria-hidden="true"><video ref={clip} src="/video/pollitos-cesped.mp4" autoPlay muted loop playsInline preload="auto" onTimeUpdate={event => { if (event.currentTarget.currentTime >= loopSeconds) event.currentTarget.currentTime = 0; }} /></div>
+      <div className="stage-motion" aria-hidden="true"><video ref={clip} src={videoSrc} poster="/images/pollitos-cesped-poster.webp" autoPlay muted loop playsInline preload="auto" onTimeUpdate={event => { if (event.currentTarget.currentTime >= loopSeconds) event.currentTarget.currentTime = 0; }} /></div>
       <audio ref={ambient} src="/audio/pollitos-ambiente.mp3" loop preload="none" />
       <div className="stage-inner">
         <m.div className="stage-kicker" initial={false} whileInView={reveal} viewport={{ once: true }} transition={{ duration: .7 }}><span className="chip">Grupo Empresarial de Alimentos y Aves</span><em className="script">hecho en Cuba</em><button type="button" className="stage-sound" aria-pressed={soundOn} onClick={toggleSound} title="Sonido ambiente: «Chicks and Cock Sound», Ready Street (Wikimedia Commons), CC BY-SA 4.0"><SoundIcon on={soundOn} /><span>{soundOn ?"Sonido activado" : "Activar sonido"}</span></button></m.div>
