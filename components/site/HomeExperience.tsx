@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { Arrow, EggIcon, LeafIcon, SunIcon } from "./Icons";
 import { companies, products } from "@/lib/site-content";
 import ActivityList from "./ActivityList";
+import { NewsGrid } from "./NewsCards";
+import type { NewsItem } from "@/lib/news";
 import ContactForm from "./ContactForm";
 import HeroExperience from "./HeroExperience";
 import FAQAccordion from "./FAQAccordion";
@@ -15,7 +17,7 @@ const activities = [
   { icon: <SunIcon />, title: "Ciencia e innovación", detail: "Conocimiento aplicado a la producción" },
 ];
 
-export default function HomeExperience() {
+export default function HomeExperience({ latestNews = [] }: { latestNews?: NewsItem[] }) {
   return <>
     <HeroExperience />
 
@@ -59,6 +61,10 @@ export default function HomeExperience() {
 
     <section className="container opportunity-section"><div className="opportunity-panel"><em className="script">crecer juntos</em><h2>Cinco proyectos.<br />Una cadena integrada.</h2><p>Pollo, huevos, piensos, codorniz encurtida y pato. Conoce las capacidades previstas, las propuestas de asociación y los contactos del grupo GEALAV.</p><div className="project-nav"><Link className="button button-yellow" href="/inversiones">Explorar inversiones <Arrow /></Link></div></div></section>
 
+    {latestNews.length > 0 && <section className="home-news" aria-labelledby="home-news-title"><div className="container">
+      <Reveal className="block-head"><div><em className="script">actualidad</em><h2 id="home-news-title">Últimas<br />noticias</h2></div><Link className="button button-red" href="/noticias">Ver todas las noticias <Arrow /></Link></Reveal>
+      <NewsGrid items={latestNews} />
+    </div></section>}
     <section id="actualidad" className="journal"><div className="container">
       <Reveal className="block-head"><div><em className="script">información del sector</em><h2>Nuestra<br />actividad</h2></div><div><p>Producción, nutrición e innovación.</p></div></Reveal>
       <ActivityList />

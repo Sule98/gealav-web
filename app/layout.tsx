@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Caveat, Figtree } from "next/font/google";
 import "./globals.css";
-import SiteHeader from "@/components/site/SiteHeader";
-import SiteFooter from "@/components/site/SiteFooter";
-import { MotionProvider, ReadingProgress } from "@/components/site/MotionPrimitives";
+import { MotionProvider } from "@/components/site/MotionPrimitives";
 
 const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -23,13 +21,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${sans.variable} ${display.variable} ${script.variable}`}>
       <body>
-        <MotionProvider>
-        <a className="skip-link" href="#contenido">Saltar al contenido</a>
-        <SiteHeader />
-        <ReadingProgress />
-        <main id="contenido">{children}</main>
-        <SiteFooter />
-        </MotionProvider>
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

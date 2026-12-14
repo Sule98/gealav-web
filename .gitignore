@@ -41,3 +41,6 @@ next-env.d.ts
 
 # Documentos comerciales internos (precios y costos)
 /comercial/
+
+# Datos locales del panel: base de datos PGlite y fotos subidas
+/data/
