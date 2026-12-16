@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { articles, institutionalPages } from "@/lib/site-content";
 import { Arrow } from "@/components/site/Icons";
 import CompanyDirectory from "@/components/site/CompanyDirectory";
+import GroupStructure from "@/components/site/GroupStructure";
 import { Parallax, Reveal } from "@/components/site/MotionPrimitives";
 import { CtaPanel, PageHero, type PageTone } from "@/components/site/PageBlocks";
 
@@ -39,7 +40,7 @@ export default async function Page({ params }: PageProps) {
     <div className="container page-body">
       {institution && <div className="chapters">{institution.sections.map((section, index) => <Reveal className="chapter" key={section.title}><span className="chapter-index">0{index + 1}</span><h2>{section.title}</h2><p>{section.body}</p></Reveal>)}</div>}
       {article && <div className="article-layout"><aside className="article-meta"><span className="chip">{article.category}</span><p className="fine-print">Información sobre la actividad del grupo empresarial. Las capacidades de los proyectos de inversión son estimaciones sujetas a negociación.</p></aside><Reveal className="article-text"><p className="article-lead">{lead}</p><p>{rest.join(" ")}</p></Reveal></div>}
-      {slug === "estructura" && <CompanyDirectory />}
+      {slug === "estructura" && <><GroupStructure /><Reveal className="office-link"><div><em className="script">quién dirige el grupo</em><strong>La Oficina Central</strong><p>Su misión, sus funciones y su organigrama.</p></div><Link className="button button-red" href="/oficina-central">Conocer la Oficina Central <Arrow /></Link></Reveal><CompanyDirectory /></>}
       {article && <section className="more-reading"><Reveal className="block-head"><div><em className="script">sigue leyendo</em><h2>Más<br />actividad</h2></div></Reveal><div className="journal-list">{otherArticles.map((item, index) => <Reveal key={item.slug} delay={index * .08}><Link href={`/${item.slug}`} className="journal-row"><span className="journal-index">0{index + 1}</span><span className="journal-thumb"><Image src={item.image} alt={item.imageAlt} fill sizes="(max-width: 950px) 100vw, 1px" /></span><span className="journal-copy"><small>{item.category}</small><strong>{item.title}</strong><span>{item.excerpt}</span></span><span className="journal-arrow"><Arrow diagonal /></span></Link></Reveal>)}</div></section>}
       <CtaPanel script="hablemos" title="¿Buscas información sobre un producto?" text="Prepara una consulta sobre nuestros productos, el grupo empresarial o una posible colaboración." href="/contacto" label="Contacto y consultas" />
     </div>

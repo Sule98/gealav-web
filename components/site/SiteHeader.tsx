@@ -12,7 +12,7 @@ const baseLinks = [{label:"Inicio",href:"/"},{label:"Nosotros",href:"/nosotros"}
 const newsLink = {label:"Noticias",href:"/noticias"};
 // «Noticias» solo aparece en el menú cuando hay alguna publicada; va antes de «Inversión».
 const linksFor = (hasNews:boolean) => hasNews ? [...baseLinks.slice(0,4),newsLink,...baseLinks.slice(4)] : baseLinks;
-const baseSearchItems = [...products.map(p=>({title:p.name,detail:p.description,href:`/productos?categoria=${p.id}`})),...articles.map(a=>({title:a.title,detail:a.excerpt,href:`/${a.slug}`})),...Object.entries(institutionalPages).map(([slug,page])=>({title:page.title,detail:page.intro,href:`/${slug}`})),{title:"Proyectos de inversión",detail:"Pollo, huevos, piensos, codorniz y pato: proyectos del grupo GEALAV",href:"/inversiones"},{title:"Contacto",detail:"Información, consultas comerciales y contactos de inversión",href:"/contacto"}];
+const baseSearchItems = [...products.map(p=>({title:p.name,detail:p.description,href:`/productos?categoria=${p.id}`})),...articles.map(a=>({title:a.title,detail:a.excerpt,href:`/${a.slug}`})),...Object.entries(institutionalPages).map(([slug,page])=>({title:page.title,detail:page.intro,href:`/${slug}`})),{title:"Oficina Central",detail:"Misión, funciones y organigrama de la dirección del grupo: Presidencia y direcciones.",href:"/oficina-central"},{title:"Proyectos de inversión",detail:"Pollo, huevos, piensos, codorniz y pato: proyectos del grupo GEALAV",href:"/inversiones"},{title:"Contacto",detail:"Información, consultas comerciales y contactos de inversión",href:"/contacto"}];
 const normalize=(v:string)=>v.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 export default function SiteHeader({news=[]}:{news?:HeaderNews[]}){
  const links=linksFor(news.length>0);

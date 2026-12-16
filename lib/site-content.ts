@@ -27,10 +27,25 @@ export const companies = [
   ...["Pinar del Río", "Artemisa", "La Habana", "Mayabeque", "Matanzas", "Villa Clara", "Cienfuegos", "Sancti Spíritus", "Ciego de Ávila", "Camagüey", "Las Tunas", "Holguín", "Granma", "Santiago de Cuba", "Guantánamo"].map(place => ({ name: `Empresa Avícola ${place}`, area: "Avicultura" })),
 ];
 
+// Organigrama actual de la Oficina Central (sin plantillas: solo cómo se organiza).
+// Las descripciones resumen la función de cada área a partir de su nombre; conviene que GEALAV las revise.
+export type OfficeUnit = { id: string; name: string; short: string; kind: "head" | "advisory" | "directorate"; icon: "presidency" | "strategy" | "people" | "finance" | "audit" | "production"; body: string };
+
+export const centralOffice: { head: OfficeUnit; advisory: OfficeUnit; directorates: OfficeUnit[] } = {
+  head: { id: "presidencia", name: "Presidencia", short: "Presidencia", kind: "head", icon: "presidency", body: "Dirige el grupo empresarial, fija sus prioridades y responde por el cumplimiento de su misión y de sus planes de producción." },
+  advisory: { id: "estrategia", name: "Grupo de Trabajo Estratégico Integral", short: "Estrategia", kind: "advisory", icon: "strategy", body: "Asesora a la Presidencia en la estrategia del grupo y da seguimiento integral a sus programas y objetivos." },
+  directorates: [
+    { id: "talento", name: "Dirección de Gestión del Talento Humano", short: "Talento Humano", kind: "directorate", icon: "people", body: "Atiende a las personas del grupo: su selección, formación, desarrollo y condiciones de trabajo." },
+    { id: "finanzas", name: "Dirección Contable Financiera", short: "Contable Financiera", kind: "directorate", icon: "finance", body: "Organiza la contabilidad y las finanzas del grupo y vela por la correcta gestión económica de sus entidades." },
+    { id: "auditoria", name: "Dirección de Auditoría", short: "Auditoría", kind: "directorate", icon: "audit", body: "Comprueba el control interno y el uso correcto de los recursos en la Oficina Central y en las entidades del grupo." },
+    { id: "tecnica", name: "Dirección Técnica Productiva", short: "Técnica Productiva", kind: "directorate", icon: "production", body: "Orienta y sigue la producción de huevos, carne de aves y alimento animal en las entidades del grupo." },
+  ],
+};
+
 export const institutionalPages: Record<string, { title: string; eyebrow: string; intro: string; sections: { title: string; body: string }[] }> = {
   nosotros: { title: "Quiénes somos", eyebrow: "Conoce GEALAV", intro: "GEALAV integra la producción y comercialización avícola y de alimentos balanceados en Cuba. Su cadena reúne genética, investigación, producción, logística y comercialización.", sections: [
     { title: "Una historia que empieza en el campo", body: "El manual de identidad de GEALAV recoge la creación del Combinado Avícola Nacional en 1964, con el propósito de producir huevos para el pueblo. Ese antecedente forma parte de una historia vinculada a la alimentación y al desarrollo de la avicultura en Cuba." },
-    { title: "Nuestra misión", body: "Satisfacer la demanda de carne de aves, huevos y alimento animal de manera sostenible, desarrollando estrategias para incrementar las producciones con calidad, basadas en la ciencia, la tecnología y la innovación y con la participación comprometida de todos los trabajadores." },
+    { title: "Nuestra misión", body: "Desarrollar el programa avícola cubano de manera sostenible, innovadora y en función de las necesidades del pueblo." },
     { title: "Nuestra visión", body: "Distinguirnos por la excelencia en las producciones avícolas y los piensos para el consumo de los animales, y contribuir a la alimentación de los cubanos con apertura a mercados internacionales." },
     { title: "Nuestra gente", body: "El conocimiento, la dedicación y el compromiso de los trabajadores dan sentido a cada etapa de nuestra actividad." },
   ] },
