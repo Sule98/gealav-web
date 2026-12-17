@@ -17,7 +17,7 @@ export const articles = [
 export const companies = [
   { name: "Empresa Instituto de Investigaciones Avícolas", area: "Servicios e investigación" },
   { name: "Empresa Genética Avícola y Pie de Cría", area: "Avicultura" },
-  { name: "Sociedad Mercantil", area: "Servicios e investigación" },
+  { name: "Sociedad Mercantil Avialas, S.A.", area: "Servicios e investigación" },
   { name: "Empresa Mixta Bioamazonas Piensos, S.A.", area: "Alimentación animal" },
   { name: "La Quiquirita", area: "Avicultura" },
   { name: "Empresa de Equipos Avícolas", area: "Servicios e investigación" },
